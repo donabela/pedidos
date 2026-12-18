@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel Dona Bela</title>
+  <link rel="icon" href="../img/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<main class="login" id="loginView">
+  <form class="login-card" id="loginForm" autocomplete="off">
+    <img src="../img/logo.png" width="110" height="110" alt="Dona Bela">
+    <h1>Painel administrativo</h1>
+    <p class="muted">Acesso restrito à loja.</p>
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password" required>
+    <p class="alert" id="loginErr" hidden></p>
+    <button class="btn btn-primary" type="submit" id="loginBtn">Entrar</button>
+  </form>
+</main>
+
+<!-- PAINEL -->
+<div id="appView" hidden>
+  <header class="top">
+    <div class="top-in">
+      <img src="../img/logo.png" width="40" height="40" alt="">
+      <strong>Painel Dona Bela</strong>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="pedidos" role="tab">Pedidos</button>
+        <button class="tab" data-tab="config" role="tab">Preços e configurações</button>
+      </nav>
+      <button class="btn btn-ghost" id="logoutBtn">Sair</button>
+    </div>
+  </header>
+
+  <!-- PEDIDOS -->
+  <section class="wrap" id="tabPedidos">
+    <div class="stats" id="stats"></div>
+    <div class="filters">
+      <input type="search" id="q" placeholder="Buscar por nome ou nº do pedido" aria-label="Buscar">
+      <select id="fStatus" aria-label="Status"><option value="">Todos os status</option></select>
+      <select id="fCampo" aria-label="Campo de data">
+        <option value="data">Data desejada</option>
+        <option value="registro">Data do registro</option>
+      </select>
+      <input type="date" id="fDe" aria-label="De">
+      <input type="date" id="fAte" aria-label="Até">
+      <button class="btn btn-ghost" id="clearBtn">Limpar</button>
+      <button class="btn btn-primary" id="refreshBtn">Atualizar</button>
+    </div>
+    <p class="muted" id="count"></p>
+    <div id="orders" class="orders"></div>
+  </section>
+
+  <!-- CONFIG -->
+  <section class="wrap" id="tabConfig" hidden>
+    <form id="cfgForm" class="cfg">
+      <h2>Preços padrão (por cento)</h2>
+      <div class="grid2">
+        <label>Congelado (R$)<input name="preco_cento_congelado" inputmode="decimal"></label>
+        <label>Air Fryer (R$)<input name="preco_cento_airfryer" inputmode="decimal"></label>
+      </div>
+      <h2>Preço por produto <small>(deixe vazio para usar o padrão)</small></h2>
+      <div class="table-wrap"><table class="ptable"><thead><tr><th>Produto</th><th>Congelado (R$)</th><th>Air Fryer (R$)</th></tr></thead><tbody id="prodRows"></tbody></table></div>
+      <h2>Loja</h2>
+      <div class="grid2">
+        <label>Aceitando pedidos?<select name="aceitando_pedidos"><option value="SIM">Sim</option><option value="NÃO">Não (fechada)</option></select></label>
+        <label>WhatsApp (55 + DDD + número)<input name="whatsapp" inputmode="numeric"></label>
+        <label>Taxa de entrega (R$)<input name="taxa_entrega" inputmode="decimal"></label>
+        <label>Antecedência mínima (dias)<input name="antecedencia_dias" inputmode="numeric"></label>
+        <label>Primeiro horário<input name="horario_inicio" type="time"></label>
+        <label>Último horário<input name="horario_fim" type="time"></label>
+      </div>
+      <label>Horário de atendimento (texto do site)<input name="horario_atendimento"></label>
+      <h2>Mensagens</h2>
+      <label>Frase da capa<input name="msg_boas_vindas"></label>
+      <label>Mensagem após registrar o pedido<textarea name="msg_sucesso" rows="2"></textarea></label>
+      <label>Aviso de loja fechada<textarea name="msg_loja_fechada" rows="2"></textarea></label>
+      <p class="alert" id="cfgErr" hidden></p>
+      <button class="btn btn-primary" type="submit" id="cfgBtn">Salvar alterações</button>
+      <p class="muted">Os preços aparecem no site em até 1 minuto.</p>
+    </form>
+  </section>
+</div>
+
+<!-- DETALHE -->
+<div class="modal" id="detail" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <header><h2 id="dTitle">Pedido</h2><button class="x" id="dClose" aria-label="Fechar">×</button></header>
+    <div id="dBody" class="d-body"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../js/config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
