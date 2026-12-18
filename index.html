@@ -12,7 +12,12 @@
   <meta property="og:image" content="img/logo.png">
   <meta property="og:locale" content="pt_BR">
   <link rel="icon" href="img/icon-192.png" type="image/png">
+  <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="img/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dona Bela">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
@@ -187,6 +192,8 @@
       <p><a class="wa-link" id="footerWa" href="https://wa.me/5524999844114" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-wa"/></svg> WhatsApp: (24) 99984-4114</a></p>
       <p class="footer-hours" id="footerHorario"></p>
       <button type="button" class="btn btn-gold" id="footerOrder">FAZER ENCOMENDA</button>
+      <button type="button" class="btn btn-outline-light" id="installBtn" hidden>📲 INSTALAR APP NO CELULAR</button>
+      <p class="footer-hours" id="iosHint" hidden>No iPhone: toque em <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong> para instalar.</p>
     </div>
   </div>
   <p class="copyright">© <span id="year">2026</span> Dona Bela – Doces &amp; Salgados. Todos os direitos reservados.</p>

@@ -206,6 +206,7 @@ function doPost(e) {
     switch (body.action) {
       case 'criarPedido': return json_(criarPedido_(body));
       case 'login': return json_(login_(body));
+      case 'trocarSenha': exigirAdmin_(body); return json_(trocarSenha_(body));
       case 'logout': CacheService.getScriptCache().remove('tok_' + body.token); return json_({ ok: true });
       case 'listarPedidos': exigirAdmin_(body); return json_({ ok: true, pedidos: listarPedidos_() });
       case 'detalhePedido': exigirAdmin_(body); return json_(detalhePedido_(body.id));
@@ -333,13 +334,38 @@ function login_(b) {
   }
   cache.remove('lf');
   var token = Utilities.getUuid() + Utilities.getUuid();
-  cache.put('tok_' + token, '1', TOKEN_TTL);
+  cache.put('tok_' + token, versaoSessao_(), TOKEN_TTL);
   return { ok: true, token: token, expiraEm: TOKEN_TTL };
 }
 
 function exigirAdmin_(b) {
   var t = String(b.token || '');
-  if (t.length < 40 || !CacheService.getScriptCache().get('tok_' + t)) throw erroUsuario_('Sessão expirada. Entre novamente.', 'auth');
+  var v = t.length < 40 ? null : CacheService.getScriptCache().get('tok_' + t);
+  // O token vale só enquanto a "versão da sessão" for a mesma (muda ao trocar a senha)
+  if (v === null || v !== versaoSessao_()) throw erroUsuario_('Sessão expirada. Entre novamente.', 'auth');
+}
+
+function versaoSessao_() { return PropertiesService.getScriptProperties().getProperty('SESSION_VERSION') || 'v0'; }
+
+/** Troca a senha do painel. Encerra todas as outras sessões e devolve um novo token para esta. */
+function trocarSenha_(b) {
+  var cache = CacheService.getScriptCache(), props = PropertiesService.getScriptProperties();
+  if (Number(cache.get('lf') || 0) >= 5) throw erroUsuario_('Muitas tentativas. Aguarde 10 minutos.', 'locked');
+  var atual = props.getProperty('ADMIN_PASSWORD'), nova = String(b.novaSenha || '');
+  if (hash_(b.senhaAtual || '') !== hash_(atual || '')) {
+    cache.put('lf', String(Number(cache.get('lf') || 0) + 1), 600);
+    Utilities.sleep(800);
+    throw erroUsuario_('A senha atual está incorreta.');
+  }
+  if (nova.length < 8) throw erroUsuario_('A nova senha precisa ter pelo menos 8 caracteres.');
+  if (nova.length > 100) throw erroUsuario_('A nova senha é muito longa.');
+  if (nova === atual) throw erroUsuario_('A nova senha deve ser diferente da atual.');
+  cache.remove('lf');
+  props.setProperty('ADMIN_PASSWORD', nova);
+  props.setProperty('SESSION_VERSION', Utilities.getUuid());
+  var token = Utilities.getUuid() + Utilities.getUuid();
+  cache.put('tok_' + token, versaoSessao_(), TOKEN_TTL);
+  return { ok: true, token: token };
 }
 
 function listarPedidos_() {

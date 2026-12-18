@@ -6,6 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Painel Dona Bela</title>
   <link rel="icon" href="../img/icon-192.png">
+  <meta name="theme-color" content="#790B19">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -35,6 +36,7 @@
       <nav class="tabs" role="tablist">
         <button class="tab active" data-tab="pedidos" role="tab">Pedidos</button>
         <button class="tab" data-tab="config" role="tab">Preços e configurações</button>
+        <button class="tab" data-tab="senha" role="tab">Senha</button>
       </nav>
       <button class="btn btn-ghost" id="logoutBtn">Sair</button>
     </div>
@@ -86,6 +88,18 @@
       <p class="alert" id="cfgErr" hidden></p>
       <button class="btn btn-primary" type="submit" id="cfgBtn">Salvar alterações</button>
       <p class="muted">Os preços aparecem no site em até 1 minuto.</p>
+    </form>
+  </section>
+  <!-- SENHA -->
+  <section class="wrap" id="tabSenha" hidden>
+    <form id="pwdForm" class="cfg" autocomplete="off">
+      <h2>Trocar senha do painel</h2>
+      <label>Senha atual<input type="password" name="atual" autocomplete="current-password" required></label>
+      <label>Nova senha <small class="muted">(mínimo 8 caracteres)</small><input type="password" name="nova" autocomplete="new-password" minlength="8" required></label>
+      <label>Repita a nova senha<input type="password" name="conf" autocomplete="new-password" minlength="8" required></label>
+      <p class="alert" id="pwdErr" hidden></p>
+      <button class="btn btn-primary" type="submit" id="pwdBtn">Trocar senha</button>
+      <p class="muted">Ao trocar, os outros aparelhos conectados serão desconectados.</p>
     </form>
   </section>
 </div>

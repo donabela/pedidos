@@ -57,7 +57,8 @@
       $$('.tab').forEach(function (x) { x.classList.toggle('active', x === b); });
       $('#tabPedidos').hidden = b.dataset.tab !== 'pedidos';
       $('#tabConfig').hidden = b.dataset.tab !== 'config';
-      if (b.dataset.tab === 'config') loadConfig(); else loadOrders();
+      $('#tabSenha').hidden = b.dataset.tab !== 'senha';
+      if (b.dataset.tab === 'config') loadConfig(); else if (b.dataset.tab === 'pedidos') loadOrders();
     });
   });
 
@@ -169,6 +170,21 @@
     call('salvarConfig', { config: cfg }).then(function () { toast('Configurações salvas!'); })
       .catch(function (err) { if (err.code === 'auth') return onErr(err); er.textContent = err.message; er.hidden = false; })
       .then(function () { btn.disabled = false; btn.textContent = 'Salvar alterações'; });
+  });
+
+  /* ---------- trocar senha ---------- */
+  $('#pwdForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, er = $('#pwdErr'), btn = $('#pwdBtn');
+    er.hidden = true;
+    if (f.nova.value !== f.conf.value) { er.textContent = 'As senhas novas não são iguais.'; er.hidden = false; return; }
+    btn.disabled = true; btn.textContent = 'Trocando…';
+    call('trocarSenha', { senhaAtual: f.atual.value, novaSenha: f.nova.value }).then(function (r) {
+      setToken(r.token); f.reset(); toast('Senha alterada com sucesso!');
+    }).catch(function (err) {
+      if (err.code === 'auth') return onErr(err);
+      er.textContent = err.message; er.hidden = false;
+    }).then(function () { btn.disabled = false; btn.textContent = 'Trocar senha'; });
   });
 
   /* ---------- início ---------- */

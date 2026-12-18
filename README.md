@@ -77,3 +77,18 @@ Os mesmos dados também podem ser editados direto na aba **CONFIGURAÇÕES** da 
 - **Textos dos produtos:** `js/config.js` (`PRODUTOS`). Se criar produto novo, inclua o mesmo `id` em `PRODUTOS` no topo do `Code.gs`.
 - **Quantidades:** de 50 em 50 (mínimo 50, máximo 5.000 por item) — constantes `STEP/MIN/MAX` em `app.js` e `QTD_*` no `Code.gs`.
 - **Fuso horário:** `America/Sao_Paulo` (ajuste também em *Arquivo › Configurações* da planilha, se necessário).
+
+## Instalar como app (PWA)
+
+O site já tem `manifest.json` e `sw.js`. Depois de publicado em **HTTPS** (Netlify, GitHub Pages etc. já são), o cliente pode instalar:
+
+- **Android (Chrome):** aparece o botão "Instalar app no celular" no rodapé (ou menu ⋮ › *Instalar app*).
+- **iPhone (Safari):** Compartilhar › *Adicionar à Tela de Início*.
+
+O ícone da Dona Bela fica na tela inicial e abre direto na loja. Não funciona abrindo o arquivo direto do computador; precisa estar publicado.
+
+## Trocar a senha do painel
+
+Dentro do painel: aba **Senha** › informe a senha atual e a nova (mínimo 8 caracteres). Os outros aparelhos conectados são desconectados.
+
+Se esquecer a senha: no Apps Script, ⚙️ **Configurações do projeto › Propriedades do script › `ADMIN_PASSWORD`** › editar › Salvar.

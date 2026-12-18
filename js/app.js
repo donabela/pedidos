@@ -509,6 +509,22 @@
     $('#confirmBtn').addEventListener('click', confirmar);
   }
 
+  /* ---------- instalar como app (PWA) ---------- */
+  function setupInstall() {
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () { });
+    var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    if (standalone) return;
+    var deferred = null, btn = $('#installBtn');
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; btn.hidden = false; });
+    btn.addEventListener('click', function () {
+      if (!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.then(function () { deferred = null; btn.hidden = true; });
+    });
+    window.addEventListener('appinstalled', function () { btn.hidden = true; toast('App instalado! 🎉'); });
+    if (/iphone|ipad|ipod/i.test(navigator.userAgent)) $('#iosHint').hidden = false;
+  }
+
   /* ---------- init ---------- */
   function init() {
     $('#year').textContent = new Date().getFullYear();
@@ -520,6 +536,7 @@
     renderCart();
     observeReveal();
     loadRemoteConfig();
+    setupInstall();
     window.addEventListener('storage', function (e) { if (e.key === LS_CART) { loadCart(); renderCart(); } });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
