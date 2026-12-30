@@ -107,7 +107,7 @@
   function renderProducts() {
     var grid = $('#productGrid');
     grid.innerHTML = CFG.PRODUTOS.map(function (p) {
-      state.cards[p.id] = { mod: state.modality, qty: 10 };
+      state.cards[p.id] = { mod: state.modality, qty: 0 };
       return '<article class="product reveal" data-pid="' + esc(p.id) + '">' +
         '<img src="' + esc(p.imagem) + '" alt="' + esc(p.nome) + '" loading="lazy" width="518" height="296">' +
         '<div class="product-body">' +
@@ -119,7 +119,7 @@
         '</div>' +
         '<div class="p-price"><span data-role="hint">Escolha a modalidade</span><strong data-role="price"></strong></div>' +
         '<div class="qty"><button type="button" data-act="minus" aria-label="Diminuir quantidade"><svg width="20" height="20"><use href="#i-minus"/></svg></button>' +
-        '<div class="qty-val"><span data-role="qty"></span><small data-role="cento"></small></div>' +
+        '<div class="qty-val"><input class="qty-input" data-role="qty" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Quantidade de ' + esc(p.nome) + '"><small data-role="cento"></small></div>' +
         '<button type="button" data-act="plus" aria-label="Aumentar quantidade"><svg width="20" height="20"><use href="#i-plus"/></svg></button></div>' +
         '<div class="p-sub"><span>Subtotal</span><span data-role="sub">—</span></div>' +
         '<button type="button" class="btn btn-primary btn-block" data-act="add"><svg width="20" height="20"><use href="#i-cart"/></svg> Adicionar ao pedido</button>' +
@@ -135,10 +135,10 @@
     var cents = c.mod ? precoCento(pid, c.mod) : null;
     $('[data-role="price"]', el).textContent = c.mod ? brl(cents) + '/cento' : '';
     $('[data-role="hint"]', el).textContent = c.mod ? MODS[c.mod].label : 'Escolha a modalidade';
-    $('[data-role="qty"]', el).textContent = c.qty + ' un';
+    $('[data-role="qty"]', el).value = c.qty;
     $('[data-role="cento"]', el).textContent = 'salgados';
-    $('[data-role="sub"]', el).textContent = c.mod ? brl(subtotal(pid, c.mod, c.qty)) : '—';
-    $('[data-act="minus"]', el).disabled = c.qty <= MIN;
+    $('[data-role="sub"]', el).textContent = c.mod && c.qty ? brl(subtotal(pid, c.mod, c.qty)) : '—';
+    $('[data-act="minus"]', el).disabled = c.qty <= 0;
     $('[data-act="plus"]', el).disabled = c.qty >= MAX;
   }
   function refreshPrices() {
@@ -494,16 +494,37 @@
       var pm = e.target.closest('.p-mod');
       if (pm) { c.mod = pm.dataset.mod; updateCard(pid); return; }
       var act = e.target.closest('[data-act]'); if (!act) return;
-      if (act.dataset.act === 'minus') { c.qty = Math.max(MIN, c.qty - STEP); updateCard(pid); }
+      if (act.dataset.act === 'minus') { c.qty = Math.max(0, c.qty - STEP); updateCard(pid); }
       else if (act.dataset.act === 'plus') { c.qty = Math.min(MAX, c.qty + STEP); updateCard(pid); }
       else if (act.dataset.act === 'add') {
         if (!c.mod) {
           var g = $('.p-mods', card); g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake');
           toast('Escolha primeiro a modalidade: Congelado ou Air Fryer'); return;
         }
+        if (!c.qty) { toast('Informe quantos salgados você quer.'); $('.qty-input', card).focus(); return; }
         addToCart(pid, c.mod, c.qty);
         toast(c.qty + ' un de ' + prod(pid).nome + ' adicionadas ao pedido');
+        c.qty = 0; updateCard(pid);
       }
+    });
+
+    /* quantidade digitada: só números; ao sair do campo ajusta para múltiplo de 5 */
+    var grid = $('#productGrid');
+    grid.addEventListener('focusin', function (e) { if (e.target.classList.contains('qty-input')) e.target.select(); });
+    grid.addEventListener('input', function (e) {
+      if (!e.target.classList.contains('qty-input')) return;
+      var pid = e.target.closest('.product').dataset.pid, c = state.cards[pid];
+      e.target.value = e.target.value.replace(/\D/g, '');
+      var q = +e.target.value;
+      $('[data-pid="' + pid + '"] [data-role="sub"]').textContent = c.mod && q ? brl(subtotal(pid, c.mod, q)) : '—';
+      c.qty = Math.min(MAX, Math.ceil(q / STEP) * STEP);
+      $('[data-pid="' + pid + '"] [data-act="minus"]').disabled = c.qty <= 0;
+    });
+    grid.addEventListener('change', function (e) {
+      if (!e.target.classList.contains('qty-input')) return;
+      var pid = e.target.closest('.product').dataset.pid, c = state.cards[pid], digitado = +e.target.value;
+      updateCard(pid);
+      if (digitado !== c.qty) toast('Quantidade ajustada para ' + c.qty + ' (de 5 em 5).');
     });
 
     $('#cartBtn').addEventListener('click', openDrawer);

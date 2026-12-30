@@ -249,3 +249,5 @@ body.lock{overflow:hidden}
 /* Pedido mínimo */
 .min-warn{color:#790B19;font-weight:700}
 #checkoutBtn:disabled{opacity:.5;cursor:not-allowed}
+.qty-input{width:4.5ch;min-width:72px;border:0;border-bottom:2px solid #E3C9A0;background:transparent;text-align:center;font:inherit;color:inherit;padding:2px 0}
+.qty-input:focus{outline:none;border-bottom-color:#790B19}
