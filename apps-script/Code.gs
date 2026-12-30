@@ -93,7 +93,7 @@ var TOKEN_TTL = 21600; // 6 horas (máximo do CacheService)
 
 function configPadrao_() {
   var linhas = [
-    ['whatsapp', '5524999844114', 'Número do WhatsApp da loja (com 55 + DDD, só números)'],
+    ['whatsapp', '558199885889', 'Número do WhatsApp da loja (com 55 + DDD, só números)'],
     ['aceitando_pedidos', 'SIM', 'SIM ou NÃO – desliga as encomendas no site'],
     ['preco_cento_congelado', '45', 'Valor do cento – salgadinhos congelados (R$)'],
     ['preco_cento_airfryer', '55', 'Valor do cento – preparados para Air Fryer (R$)'],

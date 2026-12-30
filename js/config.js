@@ -11,7 +11,7 @@ window.DONA_BELA_CONFIG = {
 
   // Valores padrão (fallback visual – o servidor sempre recalcula os valores)
   PADRAO: {
-    whatsapp: "5524999844114",
+    whatsapp: "558199885889",
     aceitando: true,
     precos: { congelado: 45, airfryer: 55, produtos: {} },
     // Bairros atendidos e taxa de entrega (R$). Sede: Santa Cruz
