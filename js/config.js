@@ -7,7 +7,7 @@
    ===================================================================== */
 window.DONA_BELA_CONFIG = {
   // >>> COLE AQUI A URL DO WEB APP (Implantar > Nova implantação > App da Web)
-  API_URL: "",
+  API_URL: "https://script.google.com/macros/s/AKfycbw1wAlK_RD9OWMrhTH8KuCPQb24aUjxkV7ftDVnddj69nHY45RhrZdBA0oL_dY3lq_Z/exec",
 
   // Valores padrão (fallback visual – o servidor sempre recalcula os valores)
   PADRAO: {
