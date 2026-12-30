@@ -1,7 +1,7 @@
 /* Service worker da Dona Bela: deixa o app instalável e abrir rápido.
    Páginas e arquivos do site: rede primeiro, cache se estiver sem internet.
    Chamadas à API (Google) nunca passam por aqui. */
-var CACHE = 'donabela-v3';
+var CACHE = 'donabela-v4';
 var ASSETS = ['./', 'index.html', 'css/style.css', 'js/config.js', 'js/app.js', 'img/logo.png', 'img/prato.jpg'];
 
 self.addEventListener('install', function (e) {

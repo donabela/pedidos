@@ -73,7 +73,7 @@ Os mesmos dados também podem ser editados direto na aba **CONFIGURAÇÕES** da 
 
 ## Personalização
 
-- **Fotos:** substitua os arquivos em `img/` mantendo os nomes (`coxinha.jpg`, `queijo-alho.jpg`, `queijo-presunto.jpg`, `pizza.jpg`, `salsicha.jpg`, `kibe.jpg`, `travesseirinho.jpg` (hoje com imagem provisória), `prato.jpg`/`prato.webp`). As atuais foram recortadas dos flyers enviados e têm resolução limitada; fotos originais em ~1200 px ficam melhores.
+- **Fotos:** substitua os arquivos em `img/` mantendo os nomes (`coxinha.jpg`, `queijo-alho.jpg`, `queijo-presunto.jpg`, `pizza.jpg`, `salsicha.jpg`, `kibe.jpg`, `travesseirinho.jpg`, `prato.jpg`/`prato.webp`). As atuais foram recortadas dos flyers enviados e têm resolução limitada; fotos originais em ~1200 px ficam melhores.
 - **Textos dos produtos:** `js/config.js` (`PRODUTOS`). Se criar produto novo, inclua o mesmo `id` em `PRODUTOS` no topo do `Code.gs`.
 - **Quantidades:** de 5 em 5 por sabor, com pedido mínimo de 50 salgados no total — constantes `STEP/MIN/MAX/MIN_PEDIDO` em `app.js` e `QTD_*`/`PEDIDO_MIN` no `Code.gs`.
 - **Taxas de entrega:** por bairro, na aba **TAXAS_ENTREGA** ou no painel (Preços e configurações). Taxa vazia = bairro não atendido; 0 = grátis.

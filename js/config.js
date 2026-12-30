@@ -91,9 +91,9 @@ window.DONA_BELA_CONFIG = {
       imagem: "img/salsicha.jpg" },
     { id: "kibe", nome: "Kibe",
       descricao: "Massa de trigo com carne temperada, crocante por fora e macia por dentro.",
-      imagem: "img/kibe.jpg" },
+      imagem: "img/kibe.jpg?v=2" },
     { id: "travesseirinho", nome: "Travesseirinho de carne",
       descricao: "Massa leve e dourada recheada com carne moída temperada.",
-      imagem: "img/travesseirinho.jpg" }
+      imagem: "img/travesseirinho.jpg?v=2" }
   ]
 };
